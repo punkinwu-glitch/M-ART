@@ -1,0 +1,750 @@
+@font-face {
+  font-family: "MART Sans";
+  src: url("../assets/brand/mart-sans.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #faf9f7;
+  --ink: #25211f;
+  --muted: #625b56;
+  --line: #ded7d0;
+  --accent: #722938;
+  --gap: clamp(8px, 1vw, 16px);
+  --display: "MART Sans", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; position: relative; isolation: isolate; }
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: clamp(240px, 34vw, 430px);
+  background: url("data:image/webp;base64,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") center top / cover no-repeat;
+  mask-image: linear-gradient(to bottom, #000 12%, #0009 54%, transparent 100%);
+  opacity: .52;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+img { display: block; max-width: 100%; }
+figure, h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.masthead, main, footer { width: min(89%, 1440px); margin-inline: auto; }
+.masthead, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+}
+.masthead { border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand img { height: 46px; width: auto; }
+.masthead nav { display: flex; gap: clamp(20px, 3.5vw, 56px); font-size: .875rem; }
+.masthead nav a, .crumb a, .work figcaption a { text-underline-offset: 5px; }
+.masthead nav a:hover, .crumb a:hover, .work figcaption a:hover { text-decoration: underline; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+
+main { min-height: calc(100svh - 128px); padding-bottom: clamp(44px, 7vw, 106px); }
+main:has(.hero) { padding-bottom: 26px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: center;
+  min-height: calc(100svh - 154px);
+  column-gap: clamp(26px, 6vw, 104px);
+  padding: clamp(22px, 4vw, 64px) 0;
+}
+.hero-copy { padding: 10px 0; }
+.hero-media img { width: 100%; height: clamp(355px, 65svh, 710px); object-fit: cover; }
+.kicker {
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: .86rem;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+h1, h2 { font-family: var(--display); font-weight: 400; }
+h1 { font-size: clamp(1.8rem, 3.1vw, 3rem); line-height: 1.35; letter-spacing: .025em; }
+.hero h1 { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.26; }
+.hero-signature { display: flex; align-items: center; gap: clamp(13px, 1.5vw, 23px); }
+.hero-seal { width: clamp(52px, 5.4vw, 80px); height: auto; }
+.wordmark { font-size: .86rem; letter-spacing: .26em; margin-top: 4px; }
+.hero-media { position: relative; }
+.hero-media figcaption {
+  position: absolute; inset: auto 0 0;
+  color: white; padding: 22px 18px 14px;
+  background: linear-gradient(transparent, #160d13a6);
+  font-size: .84rem;
+}
+.about-media { width: min(100%, 540px); justify-self: end; }
+.about-media img { height: auto; aspect-ratio: 1; object-fit: contain; }
+.masthead nav a[aria-current] { color: var(--accent); text-decoration: underline; }
+.intro { max-width: 34em; margin-top: 16px; color: var(--muted); font-size: 1rem; line-height: 1.9; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 26px;
+  min-height: 52px;
+  padding: 0 74px 0 20px;
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+  color: #fff;
+  font-size: .9rem;
+  transition: background .2s;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  width: 61px;
+  height: 70px;
+  border: 1px solid #ffffff60;
+  border-radius: 48% 47% 47% 51%;
+  transform: rotate(-32deg);
+  box-shadow: 0 0 0 8px #ffffff16, 0 0 0 15px #ffffff14;
+}
+.cta:hover { background: #4b1725; }
+
+.crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: .83rem;
+}
+.crumb [aria-current] { color: var(--ink); }
+.heading { margin-bottom: clamp(24px, 4vw, 56px); padding-top: clamp(18px, 3vw, 42px); }
+.heading .kicker { text-transform: none; }
+.mosaic { display: grid; gap: var(--gap); }
+.mosaic-row { display: grid; gap: var(--gap); align-items: start; }
+.mosaic-cell { min-width: 0; }
+.tile {
+  display: block; width: 100%; padding: 0; border: 0;
+  text-align: left; background: transparent; color: var(--ink);
+}
+.tile img {
+  width: 100%; height: auto; aspect-ratio: var(--photo-ratio, 1);
+  object-fit: contain; object-position: center;
+  transition: opacity .2s;
+}
+.tile:hover img { opacity: .9; }
+.tile-label {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+  padding: 7px 0 4px;
+  font: 400 clamp(.86rem, 1.18vw, 1.08rem)/1.45 var(--display);
+}
+.tile:hover .tile-label { color: var(--accent); }
+.tile-label small { color: var(--muted); font-size: .78rem; }
+.product .photo { cursor: zoom-in; }
+.partners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.partner {
+  min-height: 142px;
+  display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center;
+  gap: 12px; padding: 18px 12px; text-align: center; background: white; font-size: .85rem;
+}
+.partner img { width: auto; height: auto; max-height: 66px; max-width: min(100%, 175px); }
+a.partner:hover span { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+dialog {
+  padding: 0;
+  border: 1px solid #e0d9d2;
+  border-radius: 12px;
+  background: #fcfaf8;
+  color: var(--ink);
+  width: min(90vw, 960px);
+  max-width: none;
+  max-height: 90dvh;
+  box-shadow: 0 22px 76px #21151b55;
+}
+dialog::backdrop { background: #20181b8c; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog button { background: transparent; border: 0; color: inherit; padding: 8px 12px; }
+dialog button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.viewer-bar, .viewer-nav { display: flex; align-items: center; gap: 14px; padding: 10px 18px; }
+.viewer-bar { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.viewer-bar h2 { font-size: 1rem; }
+.viewer-bar button { flex-shrink: 0; }
+.viewer-nav { justify-content: center; border-top: 1px solid var(--line); font-size: .9rem; }
+.viewer-nav span { min-width: 3em; text-align: center; color: var(--muted); }
+.viewer-image { min-height: 0; padding: 12px; background: #f2efeb; }
+.viewer-image img { width: 100%; height: min(65dvh, 630px); object-fit: contain; }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .masthead, main, footer { width: 90%; }
+  .hero { grid-template-columns: 1fr; gap: 22px; min-height: auto; }
+  .hero-media img { height: clamp(225px, 52svh, 470px); }
+  .hero-copy { padding: 12px 0; }
+  .brand img { height: 40px; }
+  .masthead nav { gap: 12px; font-size: .8rem; }
+  .tile-label { font-size: .8rem; }
+  .about-media { justify-self: start; }
+  .about-media img { height: auto; }
+  .tile-label small { display: none; }
+  .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partner { min-height: 125px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+:root {
+  --paper: #eef0eb;
+  --ink: #213932;
+  --muted: #4b5e56;
+  --line: #3d5c4b35;
+  --accent: #355b51;
+  background: radial-gradient(ellipse at 83% 11%, #c1d4d7, transparent 42rem),
+    radial-gradient(ellipse at 17% 18%, #f7e8e2, transparent 37rem), var(--paper);
+}
+body::before { opacity: .27; }
+
+.masthead { border-bottom: 0; padding-top: 22px; padding-bottom: 14px; }
+.masthead nav {
+  gap: 2px; padding: 4px; border: 1px solid #ffffffd9;
+  border-radius: 100px; background: #f8faf862;
+  box-shadow: 0 5px 22px #28493910, inset 0 1px 1px #fff9;
+  backdrop-filter: blur(14px);
+}
+.masthead nav a { padding: 8px clamp(7px, 1.6vw, 23px); border-radius: inherit; }
+.masthead nav a:is(:hover,[aria-current]) { text-decoration: none; background: #ffffffae; }
+main:has(.showcase) {
+  display: grid; align-content: center;
+  min-height: calc(100svh - 145px);
+  padding: clamp(18px, 3vw, 42px) 0;
+}
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  position: relative; isolation: isolate;
+  overflow: hidden; align-items: center; border-radius: clamp(20px, 3vw, 44px);
+  border: 1px solid #ffffffdb;
+  background: radial-gradient(ellipse at 80% 11%, #b6cad9b3, transparent 64%),
+    radial-gradient(ellipse at 63% 98%, #e5c3c48c, transparent 62%),
+    linear-gradient(113deg, #faf5ee 15%, #e0ebe3 66%, #b5cec6);
+  box-shadow: 0 26px 65px #344b4524, inset 0 1px 2px #fff;
+}
+.showcase-copy { padding: 30px 0 36px clamp(25px, 6vw, 95px); position: relative; z-index: 1; }
+.showcase-brand { display: flex; gap: 12px; align-items: center; margin-bottom: clamp(14px, 2.4vw, 34px); }
+.showcase-brand span { letter-spacing: .26em; font-size: .9rem; }
+.showcase-seal { width: 30px; height: auto; }
+.showcase h1 {
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: clamp(2.85rem, 6.1vw, 6rem); line-height: 1.15;
+  letter-spacing: .04em;
+}
+.showcase .intro { letter-spacing: .05em; }
+.showcase-photo { position: relative; padding: clamp(18px, 4vw, 62px); }
+.showcase-photo img {
+  width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: clamp(14px, 2vw, 28px);
+  box-shadow: 0 19px 45px #233e372c;
+}
+.showcase-photo figcaption {
+  position: absolute; bottom: calc(clamp(18px, 4vw, 62px) + 14px);
+  right: calc(clamp(18px, 4vw, 62px) + 14px);
+  border: 1px solid #ffffffa6; border-radius: 40px; color: #233b34;
+  background: #f5f7efdb; backdrop-filter: blur(10px);
+  font-size: .82rem;
+}
+.showcase-photo figcaption a { display: block; padding: 9px 13px; border-radius: inherit; }
+.showcase-photo figcaption a:hover { background: #fafcf6; }
+.cta { padding: 0 21px; min-height: 46px; border-radius: 80px; border: 1px solid #fff;
+  background: #f7faf6bf; box-shadow: 0 4px 15px #28493915, inset 0 1px 1px #fff;
+  color: var(--ink); backdrop-filter: blur(10px);
+}
+.cta::after { content: none; }
+.cta:hover { background: #fff; }
+.about-media img, .tile img { border-radius: 12px; }
+.hero-media figcaption { border-radius: 0 0 12px 12px; }
+.partner { border: 1px solid #ffffffc4; border-radius: 14px; background: #ffffffa8; }
+dialog { border-color: #ffffffbc; background: #f0f4ef; }
+dialog::backdrop { background: #243a337c; backdrop-filter: blur(5px); }
+.viewer-image { background: #e7ece7; }
+
+@media (max-width: 660px) {
+  .masthead { gap: 6px; padding-top: 14px; }
+  .masthead nav { font-size: .75rem; }
+  .showcase { grid-template-columns: 1fr; }
+  .showcase-copy { padding: 28px 23px 0; }
+  .showcase .intro { margin-top: 9px; }
+  .showcase .cta { margin-top: 16px; }
+  .showcase-photo { padding-top: 20px; }
+}
+
+.showcase-photo figcaption { padding: 9px 13px; }
+.hero:has(.about-media) {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(24px, 4vw, 60px);
+}
+.about-media { width: 100%; }
+.tile-placeholder {
+  aspect-ratio: var(--photo-ratio, 1);
+  border: 1px solid #ffffffa3;
+  background: linear-gradient(135deg, #e8e8df, #d9e7e1);
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .hero:has(.about-media) { grid-template-columns: 1fr; }
+}
+.browse-actions { display: flex; flex-wrap: wrap; gap: 0 14px; }
+@media (max-width: 430px) {
+  .masthead nav { font-size: .7rem; }
+  .masthead nav a { padding-inline: 5px; white-space: nowrap; }
+}
+
+.category-picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--photo-ratio, 1);
+  object-fit: contain;
+  border-radius: 12px;
+}
+.category-picture .tile-label small { display: inline; }
+
+:is(.cta, .masthead a, .crumb a, footer a, a.partner, .tile, dialog button) {
+  position: relative;
+  isolation: isolate;
+  transition: transform .22s ease-out, box-shadow .22s ease-out, background-color .22s ease-out;
+}
+:is(.cta, .masthead a, .crumb a, footer a, a.partner, .tile, dialog button)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 33%, #ffffff60 47%, #ffffffbb 51%, transparent 66%);
+  background-size: 245% 100%;
+  background-position: right;
+  opacity: 0;
+  transition: background-position .5s ease, opacity .23s ease;
+}
+:is(.cta, .masthead a, .crumb a, footer a, a.partner, .tile, dialog button):is(:hover,:focus-visible)::before {
+  opacity: 1;
+  background-position: left;
+}
+:is(.cta, .masthead a, .crumb a, footer a, a.partner, .tile, dialog button) {
+  background-image: linear-gradient(155deg, #ffffffa0, #ffffff29 53%, #afc8bf24);
+  box-shadow: inset 0 1px 0 #ffffffe0, 0 3px 10px #1b413c12;
+}
+:where(.masthead a, .crumb a, footer a, dialog button) { border-radius: 100px; }
+.crumb a, footer a { padding: 4px 10px; }
+.brand { padding: 4px 9px; }
+.tile { border-radius: 12px; }
+.mosaic .tile.photo { background-image: none; }
+@media (hover: hover) {
+  :where(.cta, .masthead a, .crumb a, footer a, dialog button):hover { transform: translateY(-2px); }
+  :where(a.partner, .tile):hover {
+    z-index: 2;
+    transform: scale(1.045);
+    box-shadow: inset 0 1px 1px #fff, 0 9px 23px #28493928;
+  }
+  .tile:hover img { opacity: 1; }
+}
+@media (max-width: 660px) {
+  .mosaic-compact .mosaic-row {
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .brand { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.cta, .masthead a, .crumb a, footer a, a.partner, .tile, dialog button):hover { transform: none; }
+  :is(.cta, .masthead a, .crumb a, footer a, a.partner, .tile, dialog button)::before { transition: none; }
+}
+
+.editorial-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(15px, 2vw, 30px);
+  align-items: start;
+  max-width: 1160px;
+  margin: clamp(16px, 2.3vw, 34px) auto 0;
+}
+.editorial-index .heading {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  padding: 8px 0 0;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.editorial-index h1 {
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: clamp(2.4rem, 4.3vw, 4.3rem);
+  line-height: 1.1;
+}
+.editorial-index .intro { max-width: 20em; }
+.editorial-column { grid-row: 1; display: grid; gap: clamp(20px, 2.5vw, 38px); }
+.editorial-column-0 { grid-column: 3; }
+.editorial-column-1 { grid-column: 4; }
+.editorial-column-2 { grid-column: 2; padding-top: clamp(178px, 15vw, 210px); }
+.editorial-column-3 { grid-column: 1; padding-top: clamp(200px, 17vw, 240px); }
+.editorial-card .tile { background-image: none; box-shadow: none; }
+.editorial-card .tile-label { justify-content: center; text-align: center; padding: 11px 6px; }
+.category-picture .photo { cursor: zoom-in; }
+
+@media (max-width: 680px) {
+  .editorial-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .editorial-index .heading { grid-column: 1 / -1; grid-row: auto; }
+  .editorial-column { display: contents; }
+  .editorial-card:nth-child(even) { margin-top: 16px; }
+}
+
+.editorial-card a[href="#/museums/project-15"] img {
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+.editorial-card a[href="#/museums/project-21"] img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Font license: Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: noto-cjk
+Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
+Source: https://github.com/notofonts/noto-cjk
+Files-Excluded:
+ .gitattributes
+ .gitignore
+ Sans/Mono/NotoSansMonoCJKhk-Bold.otf
+ Sans/Mono/NotoSansMonoCJKhk-Regular.otf
+ Sans/Mono/NotoSansMonoCJKjp-Bold.otf
+ Sans/Mono/NotoSansMonoCJKjp-Regular.otf
+ Sans/Mono/NotoSansMonoCJKkr-Bold.otf
+ Sans/Mono/NotoSansMonoCJKkr-Regular.otf
+ Sans/Mono/NotoSansMonoCJKsc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKsc-Regular.otf
+ Sans/Mono/NotoSansMonoCJKtc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKtc-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Black.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Bold.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-DemiLight.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Light.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Medium.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Thin.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Black.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Bold.otf
+ Sans/OTF/Korean/NotoSansCJKkr-DemiLight.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Light.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Medium.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Regular.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Thin.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Black.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-DemiLight.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Light.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Medium.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Thin.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Black.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Bold.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-DemiLight.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Light.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Medium.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Thin.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Black.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Bold.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-DemiLight.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Light.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Medium.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Regular.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Thin.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Black.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Bold.otf
+ Sans/SubsetOTF/HK/NotoSansHK-DemiLight.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Light.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Medium.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Regular.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Thin.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Black.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Bold.otf
+ Sans/SubsetOTF/JP/NotoSansJP-DemiLight.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Light.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Medium.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Regular.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Thin.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Black.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Bold.otf
+ Sans/SubsetOTF/KR/NotoSansKR-DemiLight.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Light.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Medium.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Regular.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Thin.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Black.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Bold.otf
+ Sans/SubsetOTF/SC/NotoSansSC-DemiLight.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Light.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Medium.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Regular.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Thin.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Black.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Bold.otf
+ Sans/SubsetOTF/TC/NotoSansTC-DemiLight.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Light.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Medium.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Regular.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Thin.otf
+ Sans/SuperOTC/NotoSansCJK.ttc.zip
+ Sans/Variable/OTC/NotoSansCJK-VF.ttf.ttc
+ Sans/Variable/OTC/NotoSansMonoCJK-VF.ttf.ttc
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKhk-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKjp-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKkr-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKsc-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKtc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKhk-VF.otf
+ Sans/Variable/OTF/NotoSansCJKjp-VF.otf
+ Sans/Variable/OTF/NotoSansCJKkr-VF.otf
+ Sans/Variable/OTF/NotoSansCJKsc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKtc-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansHK-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansJP-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansKR-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansSC-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansTC-VF.otf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKhk-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKjp-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKkr-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKsc-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKtc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKhk-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKjp-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKkr-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKtc-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansHK-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansTC-VF.ttf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Black.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Bold.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-ExtraLight.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Light.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Medium.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Regular.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-SemiBold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Black.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Bold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-ExtraLight.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Light.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Medium.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Regular.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-SemiBold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Black.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-ExtraLight.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Light.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Medium.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-SemiBold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Black.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Bold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-ExtraLight.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Light.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Medium.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Regular.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-SemiBold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Black.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Bold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-ExtraLight.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Light.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Medium.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Regular.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-SemiBold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Black.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Bold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-ExtraLight.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Light.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Medium.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-SemiBold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Black.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Bold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-ExtraLight.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Light.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Medium.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-SemiBold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Black.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-ExtraLight.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Light.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Medium.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-SemiBold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Black.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-ExtraLight.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Light.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Medium.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Black.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-ExtraLight.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Light.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Medium.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Regular.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-SemiBold.otf
+ Serif/Variable/OTC/NotoSerifCJK-VF.ttf.ttc
+ Serif/Variable/OTF/NotoSerifCJKhk-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKjp-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKkr-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKsc-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKtc-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifHK-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifJP-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifKR-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifSC-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifTC-VF.otf
+ Serif/Variable/TTF/NotoSerifCJKhk-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKjp-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKkr-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKsc-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKtc-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifHK-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifJP-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifKR-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifTC-VF.ttf
+
+Files: *
+Copyright: 2010-2012, Google Corporation
+License: SIL-1.1
+
+Files: debian/*
+Copyright: 2013, Vasudev Kamath <kamathvasudev@gmail.com>
+           2013-2015, Jonas Smedegaard <dr@jones.dk>
+           2015-2022, ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+License: GPL-3+
+
+License: SIL-1.1
+ -----------------------------------------------------------
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ -----------------------------------------------------------
+ .
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to,
+ deleting, or substituting -- in part or in whole -- any of the
+ components of the Original Version, by changing formats or by porting
+ the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+ */
